@@ -1,0 +1,13 @@
+# Install PyTorch and torchvision for your platform first: https://pytorch.org/get-started/locally/
+# Tested with torch 2.14.1 and torchvision 0.29.1 (CUDA 13.0 build) on Python 3.11.
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+scikit-image==0.26.0
+scipy==1.17.1
+einops==0.8.2
+tqdm
+Pillow
+matplotlib==3.9.4
+huggingface_hub==2.4.0
+requests
+Flask==3.1.3

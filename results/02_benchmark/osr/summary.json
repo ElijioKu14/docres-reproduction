@@ -1,0 +1,22 @@
+{
+  "dataset": "osr",
+  "task": "deshadowing",
+  "fp32": false,
+  "n_images": 237,
+  "n_ok": 237,
+  "n_oom": 0,
+  "metrics": {
+    "PSNR": 17.366723628691982,
+    "SSIM": 0.923424894514768,
+    "PSNR_lossless": 17.37518987341772,
+    "SSIM_lossless": 0.9265392405063291
+  },
+  "paper": {
+    "SSIM": 0.937,
+    "PSNR": 21.64
+  },
+  "mean_seconds": 0.3766624472573839,
+  "max_peak_alloc_mib": 2297,
+  "date": "2026-11-24T15:58:27",
+  "command": "python tools/run_benchmark.py --dataset osr"
+}

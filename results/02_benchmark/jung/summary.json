@@ -1,0 +1,22 @@
+{
+  "dataset": "jung",
+  "task": "deshadowing",
+  "fp32": false,
+  "n_images": 87,
+  "n_ok": 87,
+  "n_oom": 0,
+  "metrics": {
+    "PSNR": 23.0979091954023,
+    "SSIM": 0.9109885057471263,
+    "PSNR_lossless": 23.11455977011494,
+    "SSIM_lossless": 0.9121839080459772
+  },
+  "paper": {
+    "SSIM": 0.9089,
+    "PSNR": 23.02
+  },
+  "mean_seconds": 0.7281609195402298,
+  "max_peak_alloc_mib": 7036,
+  "date": "2026-11-24T15:55:54",
+  "command": "python tools/run_benchmark.py --dataset jung"
+}

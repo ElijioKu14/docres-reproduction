@@ -1,0 +1,16 @@
+task,image,h,w,rep,seconds,peak_alloc_mib,peak_reserved_mib,status
+dewarping,for_dewarping.png,4032,3024,0,2.07,1024,1684,ok
+dewarping,for_dewarping.png,4032,3024,1,1.468,1049,1710,ok
+dewarping,for_dewarping.png,4032,3024,2,1.429,1049,1710,ok
+deshadowing,for_deshadowing.jpg,2634,2093,0,13.627,11113,13786,ok
+deshadowing,for_deshadowing.jpg,2634,2093,1,13.046,11113,13772,ok
+deshadowing,for_deshadowing.jpg,2634,2093,2,13.247,11113,13772,ok
+appearance,for_appearance.png,3136,2352,0,13.17,11113,13772,ok
+appearance,for_appearance.png,3136,2352,1,13.184,11113,13772,ok
+appearance,for_appearance.png,3136,2352,2,13.488,11113,13772,ok
+deblurring,for_debluring.png,200,200,0,0.068,211,284,ok
+deblurring,for_debluring.png,200,200,1,0.043,211,284,ok
+deblurring,for_debluring.png,200,200,2,0.042,211,284,ok
+binarization,for_binarization.png,811,1504,0,0.88,5347,6688,ok
+binarization,for_binarization.png,811,1504,1,0.865,5347,6688,ok
+binarization,for_binarization.png,811,1504,2,0.896,5347,6688,ok

@@ -1,0 +1,81 @@
+diff --git a/eval.py b/eval.py
+index 5b2994a..4f7646a 100644
+--- a/eval.py
++++ b/eval.py
+@@ -341,7 +341,7 @@ if __name__ == '__main__':
+         for im_path in tqdm(im_paths):
+             pred = cv2.imread(im_path.replace('_in','_docres'))
+             gt = cv2.imread(im_path.replace('_in','_gt'))
+-            ssim.append(structural_similarity(pred,gt,multichannel=True))
++            ssim.append(structural_similarity(pred,gt,channel_axis=-1,data_range=255))
+             psnr.append(peak_signal_noise_ratio(pred, gt))
+         print(args.dataset)
+         print('ssim:',np.mean(ssim))
+diff --git a/loaders/docres_loader.py b/loaders/docres_loader.py
+index 1e2cece..8b4780a 100644
+--- a/loaders/docres_loader.py
++++ b/loaders/docres_loader.py
+@@ -52,7 +52,7 @@ class DocResTrainDataset(data.Dataset):
+             ## image prepare
+             in_im = cv2.imread(os.path.join(self.im_path,data['in_path']))
+             mask = cv2.imread(os.path.join(self.im_path,data['mask_path']))[:,:,0]
+-            bm = np.load(os.path.join(self.im_path,data['gt_path'])).astype(np.float)  #-> 0-448
++            bm = np.load(os.path.join(self.im_path,data['gt_path'])).astype(float)  #-> 0-448
+             bm = cv2.resize(bm,(448,448))
+             ## add background 
+             background = cv2.imread(random.choice(self.background_paths))
+@@ -119,7 +119,7 @@ class DocResTrainDataset(data.Dataset):
+             thr  = self.rgbim_transform(thr)
+             gradient  = self.rgbim_transform(gradient)
+             bin_map  = self.rgbim_transform(bin_map)
+-            gt_im = gt_im.astype(np.float)/255. 
++            gt_im = gt_im.astype(float)/255. 
+             gt_im = torch.from_numpy(gt_im)
+             gt_im = gt_im.unsqueeze(0)
+             dtsprompt = torch.cat((thr[0].unsqueeze(0),gradient[0].unsqueeze(0),bin_map[0].unsqueeze(0)),0)
+@@ -228,7 +228,7 @@ class DocResTrainDataset(data.Dataset):
+ 
+ 
+     def rgbim_transform(self,im):
+-        im = im.astype(np.float)/255. 
++        im = im.astype(float)/255. 
+         im = im.transpose(2, 0, 1)
+         im = torch.from_numpy(im)
+         return im
+diff --git a/utils.py b/utils.py
+index a9ef7de..c495515 100644
+--- a/utils.py
++++ b/utils.py
+@@ -160,7 +160,7 @@ G123_LUT = np.array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1,
+-       0, 0, 0], dtype=np.bool)
++       0, 0, 0], dtype=bool)
+ 
+ G123P_LUT = np.array([0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+@@ -173,7 +173,7 @@ G123P_LUT = np.array([0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+-       0, 0, 0], dtype=np.bool)
++       0, 0, 0], dtype=bool)
+ 
+ def bwmorph(image, n_iter=None):
+     """
+@@ -286,12 +286,12 @@ def bwmorph(image, n_iter=None):
+         # count down to iteration limit (or endlessly negative)
+         n -= 1
+     
+-    return skel.astype(np.bool)
++    return skel.astype(bool)
+     
+ """
+ # here's how to make the LUTs
+ def nabe(n):
+-    return np.array([n>>i&1 for i in range(0,9)]).astype(np.bool)
++    return np.array([n>>i&1 for i in range(0,9)]).astype(bool)
+ def hood(n):
+     return np.take(nabe(n), np.array([[3, 2, 1],
+                                       [4, 8, 0],

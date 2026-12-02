@@ -1,0 +1,9 @@
+{
+  "label": "Python re-implementation, not directly comparable to the paper's MATLAB numbers",
+  "n": 300,
+  "msssim_mean": 0.6011518333333333,
+  "msssim_identity_mean": 0.3101300666666667,
+  "paper_msssim": 0.6264,
+  "date": "2026-11-24T21:44:39",
+  "command": "python tools/eval_msssim.py --run dir300"
+}

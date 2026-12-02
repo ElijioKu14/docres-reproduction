@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocRes demo</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1a1a19; --ink2: #52514e; --line: #dddbd5;
+    --accent: #2a78d6; --accent-ink: #ffffff; --err-bg: #fdecea; --err-ink: #8a1c13;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --panel: #1f1f1e; --ink: #f0efec; --ink2: #b9b7b0; --line: #3a3936;
+            --accent: #3987e5; --err-bg: #3b1a17; --err-ink: #ffb4ab; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 40px; }
+  h1 { font-size: 30px; margin: 0 0 2px; }
+  .sub { color: var(--ink2); margin: 0 0 18px; }
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+         display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px 22px; align-items: end; }
+  label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+  .hint { font-weight: 400; color: var(--ink2); font-size: 14px; }
+  input[type=file], select { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px;
+                             background: var(--bg); color: var(--ink); width: 100%; }
+  button { font: inherit; font-weight: 700; padding: 11px 30px; border: 0; border-radius: 8px;
+           background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button:disabled { opacity: .55; cursor: progress; }
+  .row2 { grid-column: 1 / -1; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .check { display: flex; align-items: center; gap: 8px; }
+  #preview { max-height: 90px; max-width: 160px; border: 1px solid var(--line); border-radius: 6px; display: none; }
+  #status { margin: 16px 0 0; min-height: 26px; color: var(--ink2); }
+  #status.err { background: var(--err-bg); color: var(--err-ink); padding: 10px 14px; border-radius: 8px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  figcaption { font-weight: 600; margin-bottom: 6px; }
+  figure img { width: 100%; max-height: 68vh; object-fit: contain; display: block; background: var(--bg); }
+  .meta { display: flex; gap: 26px; flex-wrap: wrap; margin: 12px 0 0; color: var(--ink2); }
+  .meta b { color: var(--ink); }
+  a.dl { color: var(--accent); font-weight: 700; }
+  .prompts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .prompts figure img { max-height: 30vh; }
+  #result, #prompts { display: none; }
+  @media (max-width: 800px) { form { grid-template-columns: 1fr; } .pair, .prompts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>DocRes demo</h1>
+  <p class="sub">Document image restoration (Zhang et al., CVPR 2024), local reproduction</p>
+
+  <form id="f">
+    <label class="field">Document photo
+      <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+      <span class="hint">JPG or PNG, max {{ max_mb }} MB</span>
+    </label>
+    <label class="field">Task
+      <select id="task" name="task">
+        {% for key, label in tasks %}<option value="{{ key }}">{{ label }} ({{ key }})</option>{% endfor %}
+      </select>
+      <span class="hint">One image at a time</span>
+    </label>
+    <button type="submit" id="run">Run</button>
+    <div class="row2">
+      <img id="preview" alt="preview of the chosen file">
+      <label class="check"><input type="checkbox" id="showprompt"> Show task prompt</label>
+    </div>
+  </form>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="result">
+    <div class="pair">
+      <figure><figcaption>Original</figcaption><img id="orig" alt="original image"></figure>
+      <figure><figcaption>Result</figcaption><img id="out" alt="restored image"></figure>
+    </div>
+    <div class="meta">
+      <span>Task: <b id="m_task"></b></span>
+      <span>Processing time: <b id="m_time"></b></span>
+      <span>Image size: <b id="m_size"></b></span>
+      <a class="dl" id="dl" href="#" download>Download result</a>
+    </div>
+    <p class="meta" id="m_note"></p>
+    <section id="prompts">
+      <h2 style="font-size:20px;margin:18px 0 0">Task prompt (DTSPrompt): 3 channels computed with classical image processing</h2>
+      <div class="prompts">
+        <figure><figcaption>Channel 1</figcaption><img id="p1" alt="prompt channel 1"></figure>
+        <figure><figcaption>Channel 2</figcaption><img id="p2" alt="prompt channel 2"></figure>
+        <figure><figcaption>Channel 3</figcaption><img id="p3" alt="prompt channel 3"></figure>
+      </div>
+    </section>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let last = null;
+$("image").addEventListener("change", () => {
+  const f = $("image").files[0];
+  if (f && f.type.startsWith("image/")) { $("preview").src = URL.createObjectURL(f); $("preview").style.display = "block"; }
+  else { $("preview").style.display = "none"; }
+});
+function setStatus(msg, isErr) { $("status").textContent = msg; $("status").className = isErr ? "err" : ""; }
+function showPrompts() {
+  const on = $("showprompt").checked && last && last.prompt_urls.length === 3;
+  $("prompts").style.display = on ? "block" : "none";
+  if (on) { ["p1", "p2", "p3"].forEach((id, i) => { $(id).src = last.prompt_urls[i]; }); }
+}
+$("showprompt").addEventListener("change", showPrompts);
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = $("image").files[0];
+  if (!f) { setStatus("Please choose an image file first.", true); return; }
+  if (f.size > {{ max_mb }} * 1024 * 1024) { setStatus("The file is larger than {{ max_mb }} MB.", true); return; }
+  const fd = new FormData(); fd.append("image", f); fd.append("task", $("task").value);
+  $("run").disabled = true;
+  setStatus("Processing… (large photos can take ~15–30 s on this GPU)", false);
+  try {
+    const r = await fetch("/run", { method: "POST", body: fd });
+    let j; try { j = await r.json(); } catch (_) { j = { ok: false, error: "The server returned an unexpected response (" + r.status + ")." }; }
+    if (!j.ok) { setStatus(j.error, true); return; }
+    last = j;
+    $("orig").src = j.original_url; $("out").src = j.result_url;
+    $("m_task").textContent = j.task; $("m_time").textContent = j.seconds + " s";
+    $("m_size").textContent = j.input_size + (j.output_size !== j.input_size ? " → " + j.output_size : "");
+    $("dl").href = j.result_url; $("dl").setAttribute("download", j.download_name);
+    $("m_note").textContent = j.note || "";
+    $("result").style.display = "block";
+    showPrompts();
+    setStatus("Done.", false);
+  } catch (e) {
+    setStatus("Could not reach the demo server. Is it still running?", true);
+  } finally { $("run").disabled = false; }
+});
+</script>
+</body>
+</html>

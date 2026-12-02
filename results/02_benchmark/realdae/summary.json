@@ -1,0 +1,24 @@
+{
+  "dataset": "realdae",
+  "task": "appearance",
+  "fp32": false,
+  "force_tiled": false,
+  "n_tiled_fallback": 0,
+  "n_images": 150,
+  "n_ok": 150,
+  "n_oom": 0,
+  "metrics": {
+    "PSNR": 24.66052266666667,
+    "SSIM": 0.9220240000000001,
+    "PSNR_lossless": 24.672774000000004,
+    "SSIM_lossless": 0.9229080000000003
+  },
+  "paper": {
+    "SSIM": 0.9219,
+    "PSNR": 24.65
+  },
+  "mean_seconds": 9.965191333333332,
+  "max_peak_alloc_mib": 11113,
+  "date": "2026-11-24T22:23:33",
+  "command": "python tools/run_benchmark.py --dataset realdae"
+}

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile every Python file
+        run: python -m compileall -q tools webapp
+      - name: Check that the upstream patch still applies
+        run: |
+          git clone -q https://github.com/ZZZHANG-jx/DocRes /tmp/DocRes
+          git -C /tmp/DocRes checkout -q d3e3a18c7c7ad10e4615ca2eb6a10f83128d8560
+          git -C /tmp/DocRes apply --check "$GITHUB_WORKSPACE/patches/docres-compat.diff"
+      - name: Validate JSON results
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path("results").rglob("*.json"):
+              json.loads(p.read_text(encoding="utf-8"))
+          print("JSON ok")
+          PY

@@ -1,0 +1,31 @@
+{
+  "label": "approximate Python re-implementation; not directly comparable to the paper",
+  "flow": "OpenCV DIS (preset MEDIUM) replaces SIFT flow; Farneback = sensitivity check",
+  "n": 300,
+  "mean": {
+    "msssim_docres": 0.6255711559096208,
+    "ld_dis_docres": 12.096480287429847,
+    "ad_dis_docres": 0.40322359762237225,
+    "ld_farneback_docres": 4.565562891416652,
+    "ad_farneback_docres": 0.25139664685038526,
+    "msssim_input": 0.31682192178727425,
+    "ld_dis_input": 46.25515879535343,
+    "ad_dis_input": 2.08701985782004,
+    "ld_farneback_input": 18.851821377243663,
+    "ad_farneback_input": 1.1813899761290778
+  },
+  "improved": {
+    "ld_dis_improved_frac": 0.9966666666666667,
+    "ad_dis_improved_frac": 1.0,
+    "ld_farneback_improved_frac": 0.9966666666666667,
+    "ad_farneback_improved_frac": 1.0,
+    "msssim_improved_frac": 1.0
+  },
+  "paper": {
+    "msssim": 0.6264,
+    "ld": 6.83,
+    "ad": 0.241
+  },
+  "date": "2026-11-24T23:28:16",
+  "command": "python tools/eval_dir300_py.py"
+}

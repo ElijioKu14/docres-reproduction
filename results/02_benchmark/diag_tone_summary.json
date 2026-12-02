@@ -1,0 +1,42 @@
+{
+  "osr": {
+    "psnr_identity": 17.143856573733473,
+    "psnr_docres": 17.366722237315837,
+    "ssim_docres": 0.9234279488942407,
+    "psnr_gain": 24.94050709266115,
+    "psnr_meanstd": 24.94217775841388,
+    "ssim_meanstd": 0.9423083468139014,
+    "mse_identity": 1634.9771046226708,
+    "mse_docres": 1568.7665027024127,
+    "mse_meanstd": 275.4701733342555,
+    "gain_mean": 0.8436833799783015,
+    "mean_pred": 204.00248882451186,
+    "mean_gt": 171.29284549537556,
+    "mean_in": 160.25267850563878,
+    "psnr_of_mean_mse_identity": 15.995686854652785,
+    "psnr_of_mean_mse_docres": 16.17522053440472,
+    "psnr_of_mean_mse_meanstd": 23.73005778578827,
+    "corr_psnr_vs_abs_brightness_offset": -0.9495460651617011,
+    "n": 237
+  },
+  "jung": {
+    "psnr_identity": 14.872598915122758,
+    "psnr_docres": 23.097915560481123,
+    "ssim_docres": 0.9109847637477462,
+    "psnr_gain": 24.288170376360082,
+    "psnr_meanstd": 25.083496358271884,
+    "ssim_meanstd": 0.9199071197120836,
+    "mse_identity": 2489.2325133702143,
+    "mse_docres": 359.0053770808911,
+    "mse_meanstd": 222.024887666994,
+    "gain_mean": 1.001276098057022,
+    "mean_pred": 205.32797369861024,
+    "mean_gt": 206.34059322598523,
+    "mean_in": 164.7258133536187,
+    "psnr_of_mean_mse_identity": 14.170148959357384,
+    "psnr_of_mean_mse_docres": 22.579794075010913,
+    "psnr_of_mean_mse_meanstd": 24.666787018648762,
+    "corr_psnr_vs_abs_brightness_offset": -0.7500519956360155,
+    "n": 87
+  }
+}

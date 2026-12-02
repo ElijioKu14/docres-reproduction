@@ -1,0 +1,109 @@
+{
+  "health": {
+    "error": null,
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "model_loaded": true
+  },
+  "dewarping": {
+    "http": 200,
+    "ok": true,
+    "server_s": 2.69,
+    "wall_s": 3.19,
+    "error": null,
+    "content_type": "image/png",
+    "is_image": true,
+    "n_prompts": 3,
+    "identical_to_cli": true,
+    "psnr_vs_cli": Infinity,
+    "pass": true
+  },
+  "deshadowing": {
+    "http": 200,
+    "ok": true,
+    "server_s": 16.02,
+    "wall_s": 16.13,
+    "error": null,
+    "content_type": "image/jpeg",
+    "is_image": true,
+    "n_prompts": 3,
+    "identical_to_cli": true,
+    "psnr_vs_cli": Infinity,
+    "pass": true
+  },
+  "appearance": {
+    "http": 200,
+    "ok": true,
+    "server_s": 13.82,
+    "wall_s": 14.33,
+    "error": null,
+    "content_type": "image/png",
+    "is_image": true,
+    "n_prompts": 3,
+    "identical_to_cli": true,
+    "psnr_vs_cli": Infinity,
+    "pass": true
+  },
+  "deblurring": {
+    "http": 200,
+    "ok": true,
+    "server_s": 0.08,
+    "wall_s": 0.11,
+    "error": null,
+    "content_type": "image/png",
+    "is_image": true,
+    "n_prompts": 3,
+    "identical_to_cli": true,
+    "psnr_vs_cli": Infinity,
+    "pass": true
+  },
+  "binarization": {
+    "http": 200,
+    "ok": true,
+    "server_s": 2.54,
+    "wall_s": 2.61,
+    "error": null,
+    "content_type": "image/png",
+    "is_image": true,
+    "n_prompts": 3,
+    "identical_to_cli": true,
+    "psnr_vs_cli": Infinity,
+    "pass": true
+  },
+  "end2end": {
+    "http": 200,
+    "ok": true,
+    "server_s": 29.57,
+    "wall_s": 30.1,
+    "error": null,
+    "content_type": "image/png",
+    "is_image": true,
+    "n_prompts": 0,
+    "identical_to_cli": false,
+    "psnr_vs_cli": 40.59,
+    "pass": true
+  },
+  "large_realdae": {
+    "file": "color__506_in.jpg",
+    "size": "3024x4032",
+    "http": 200,
+    "ok": true,
+    "server_s": 14.06,
+    "wall_s": 14.51,
+    "error": null
+  },
+  "non_image": {
+    "http": 400,
+    "ok": false,
+    "error": "Only JPG or PNG images are supported."
+  },
+  "fake_png": {
+    "http": 400,
+    "ok": false,
+    "error": "This file could not be read as an image. Please upload a JPG or PNG photo."
+  },
+  "empty_submit": {
+    "http": 400,
+    "ok": false,
+    "error": "Please choose an image file first."
+  }
+}

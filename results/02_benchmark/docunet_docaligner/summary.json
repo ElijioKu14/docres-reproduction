@@ -1,0 +1,24 @@
+{
+  "dataset": "docunet_docaligner",
+  "task": "appearance",
+  "fp32": false,
+  "force_tiled": false,
+  "n_tiled_fallback": 0,
+  "n_images": 130,
+  "n_ok": 130,
+  "n_oom": 0,
+  "metrics": {
+    "PSNR": 17.600431538461535,
+    "SSIM": 0.7599353846153846,
+    "PSNR_lossless": 17.600431538461535,
+    "SSIM_lossless": 0.7599353846153846
+  },
+  "paper": {
+    "SSIM": 0.7598,
+    "PSNR": 17.6
+  },
+  "mean_seconds": 13.158596153846155,
+  "max_peak_alloc_mib": 11113,
+  "date": "2026-11-25T00:05:49",
+  "command": "python tools/run_benchmark.py --dataset docunet_docaligner"
+}

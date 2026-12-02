@@ -1,0 +1,24 @@
+# Upstream code (cloned by scripts/setup_docres.sh)
+DocRes/
+
+# Model weights
+*.pkl
+*.pth
+*.pt
+
+# Datasets (see docs/datasets.md)
+datasets/
+
+# Large regenerable outputs
+results/00_author_reference/
+results/01_smoke/images/
+results/02_benchmark/*/images/
+results/03_figures/images/
+webapp/tmp/
+logs/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc

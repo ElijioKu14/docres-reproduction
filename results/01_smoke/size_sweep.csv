@@ -1,0 +1,9 @@
+task,size,seconds,peak_alloc_mib,peak_reserved_mib,status
+deshadowing,800,0.473,2806,3488,ok
+deshadowing,1200,1.463,6267,7776,ok
+deshadowing,1592,13.752,11003,14136,ok
+deshadowing,1600,12.718,11113,13772,ok
+appearance,800,0.44,2806,3488,ok
+appearance,1200,1.343,6267,7776,ok
+appearance,1592,13.563,11003,14136,ok
+appearance,1600,13.325,11113,13772,ok

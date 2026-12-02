@@ -1,0 +1,24 @@
+{
+  "dataset": "tdd",
+  "task": "deblurring",
+  "fp32": false,
+  "force_tiled": false,
+  "n_tiled_fallback": 0,
+  "n_images": 1600,
+  "n_ok": 1600,
+  "n_oom": 0,
+  "metrics": {
+    "PSNR": 27.364936187499996,
+    "SSIM": 0.9726661874999999,
+    "PSNR_lossless": 27.364936187499996,
+    "SSIM_lossless": 0.9726661874999999
+  },
+  "paper": {
+    "SSIM": 0.9723,
+    "PSNR": 27.35
+  },
+  "mean_seconds": 0.0417874375,
+  "max_peak_alloc_mib": 211,
+  "date": "2026-11-24T22:51:06",
+  "command": "python tools/run_benchmark.py --dataset tdd"
+}
